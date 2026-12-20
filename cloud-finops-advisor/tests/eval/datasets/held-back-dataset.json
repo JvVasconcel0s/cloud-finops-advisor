@@ -1,0 +1,26 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "ecommerce_pico_sazonal_pix",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Vamos migrar para a GCP um e-commerce com storefront Next.js e microsserviço de checkout PIX em Java/Spring com PostgreSQL. Estimamos 15 milhões de requisições/mês (com picos de 2x em datas sazonais), 300 GB de egress, 150 GB de storage, SLA 99,95%, conformidade LGPD e PCI-DSS, e orçamento mensal alvo de US$ 400/mês."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "sistema_interno_baixo_volume",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Precisamos hospedar um sistema interno de RH em Python Flask + PostgreSQL para 200 funcionários, com cerca de 500 mil requisições/mês, 20 GB de egress, 30 GB de storage, SLA 99,5%, LGPD e orçamento máximo de US$ 80/mês."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+metrics_to_run:
+  - finops_contract_check
+  - custom_response_quality
+
+thresholds:
+  finops_contract_check: 0.90
+  custom_response_quality: 0.85
+
+custom_metrics:
+  - name: finops_contract_check
+    custom_function_file: finops_checks.py
+  - name: custom_response_quality
+    custom_function_file: response_quality.py

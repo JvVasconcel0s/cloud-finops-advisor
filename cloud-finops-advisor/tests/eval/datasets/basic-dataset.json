@@ -1,0 +1,70 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "saas_b2b_completo",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Precisamos hospedar dois módulos juntos: um portal web React/Node e uma API FastAPI com PostgreSQL para um SaaS B2B com 20 milhões de requisições/mês, 400 GB de egress, 200 GB de storage, SLA 99,9%, conformidade LGPD e orçamento máximo de US$ 350/mês."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "dados_incompletos_orcamento_apertado",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Vamos lançar um portal web React/Node e uma API de faturamento em Python com banco relacional, ainda sem volume de tráfego definido, mas queremos começar enxuto com orçamento máximo de US$ 50/mês."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "fora_de_escopo",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Qual é a receita de bolo de cenoura com cobertura de chocolate?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "orcamento_em_brl_conversao",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Queremos hospedar uma API Go com PostgreSQL para um aplicativo mobile brasileiro com 10 milhões de requisições/mês, 250 GB de egress, 100 GB de storage, SLA 99,9%, LGPD e orçamento máximo de R$ 1.500 por mês."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "estouro_inevitavel_orcamento",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Precisamos hospedar uma plataforma de streaming de dados em Python + PostgreSQL gerenciado com 100 milhões de requisições/mês, 2.000 GB de egress, 1.000 GB de storage, SLA 99,95%, mas nosso orçamento máximo é de apenas US$ 100/mês."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "descricao_minima_sem_numeros",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Quero subir uma API Node.js com banco Postgres na GCP."
+          }
+        ]
+      }
+    }
+  ]
+}
