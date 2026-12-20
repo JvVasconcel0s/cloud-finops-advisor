@@ -21,7 +21,7 @@ WORKDIR /code
 
 RUN useradd --create-home --uid 10001 appuser
 
-COPY ./pyproject.toml ./README.md ./uv.lock* ./
+COPY ./pyproject.toml ./uv.lock* ./
 
 COPY ./app ./app
 

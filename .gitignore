@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+!.env.example
+*.pem
+*-key.json
+credentials*.json
+
+# ADK & agents-cli local/generated files
+.adk/
+.google-agents-cli/
+.agents-cli-scripts/
+.agents-cli-original/
+.agents-cli-spec.md
+artifacts/
+.saved_chats
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
