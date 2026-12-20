@@ -1,27 +1,78 @@
-# Python
+# Byte-compiled / Python / C extensions
 __pycache__/
-*.py[cod]
+*.pyc
+*.pyo
+*.pyd
 *$py.class
+*.so
+.Python
+
+# Build / distribution / packaging
+build/
+develop-eggs/
+**/dist
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
 *.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+__pypackages__/
+pip-log.txt
+pip-delete-this-directory.txt
+/tmp
+tmp*
+/out-tsc
+/bazel-out
+
+# Tests, coverage, linters & type checkers
 htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ty/
+.ruff_cache/
+.pyre/
 
 # Virtual environments
 .venv/
 venv/
 env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
 
-# Environment variables and secrets
+# Environment variables, credentials & secrets
 .env
 !.env.example
 *.pem
 *-key.json
 credentials*.json
 
-# ADK & agents-cli local/generated files
+# ADK, agents-cli & A2A local/generated files
 .adk/
 .google-agents-cli/
 .agents-cli-scripts/
@@ -29,6 +80,20 @@ credentials*.json
 .agents-cli-spec.md
 artifacts/
 .saved_chats
+.persist_vector_store
+tests/load_test/.results/*.html
+tests/load_test/.results/*.csv
+.locust_env
+my_env.tfvars
+deployment_metadata.json.lock
+tools/a2a-inspector/
+
+# Terraform & logs
+.terraform*
+.Terraform*
+*.tfstate
+*.tfstate.*
+*.log
 
 # OS & IDEs
 .DS_Store
@@ -39,3 +104,4 @@ Thumbs.db
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+.history/*
