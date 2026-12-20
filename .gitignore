@@ -79,6 +79,7 @@ credentials*.json
 .agents-cli-original/
 .agents-cli-spec.md
 GEMINI.md
+agents-cli-manifest.yaml
 artifacts/
 .saved_chats
 .persist_vector_store
