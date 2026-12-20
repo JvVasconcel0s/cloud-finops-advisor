@@ -107,7 +107,7 @@ O sistema possui um **Agente Raiz (Root Agent / Workflow)** chamado `cloud_finop
 
 - Python 3.11+ (`< 3.14`)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (gerenciador de pacotes Python)
-- Google Agent Development Kit (`google-adk`) e `google-agents-cli`
+- Google Agent Development Kit (`google-adk`)
 - Variáveis de ambiente (definidas no arquivo `.env`, utilizando `GEMINI_API_KEY` ou credenciais GCP)
 
 ---
@@ -132,7 +132,7 @@ Edite o arquivo `.env` informando sua `GEMINI_API_KEY` (Google AI Studio) ou as 
 
 ```bash
 uv sync
-# ou, com agents-cli instalado:
+# ou (opcional, caso use agents-cli):
 agents-cli install
 ```
 
@@ -140,7 +140,7 @@ agents-cli install
 
 ```bash
 uv run adk web
-# ou:
+# ou (opcional, caso use agents-cli):
 agents-cli playground
 ```
 
