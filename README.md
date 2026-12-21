@@ -68,6 +68,7 @@ cloud-finops-advisor/
 │   ├── Dockerfile
 │   ├── pyproject.toml
 │   └── uv.lock
+├── .gitignore
 └── README.md
 ```
 
@@ -145,8 +146,8 @@ A comunicação do projeto separa claramente a orquestração interna da exposi�
 
 ### Endpoints A2A
 
-- **Agent Card:** `/a2a/app/.well-known/agent-card.json`
-- **JSON-RPC (com streaming):** `/a2a/app`
+- **Agent Card:** `GET /a2a/app/.well-known/agent-card.json`
+- **JSON-RPC (com streaming):** `POST /a2a/app`
 
 Ambos os endpoints são cobertos pelos testes E2E em `tests/integration/test_server_e2e.py`.
 
@@ -168,17 +169,17 @@ uv run uvicorn app.fast_api_app:app --host 0.0.0.0 --port 8000
 
 - Python 3.11+ (`< 3.14`)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (gerenciador de pacotes Python)
-- Google Agent Development Kit (`google-adk`)
 - Variáveis de ambiente (definidas no arquivo `.env`, utilizando `GEMINI_API_KEY` ou credenciais GCP)
 
 ---
 
 ### Instalação
 
-1. **Acesse o diretório do agente:**
+1. **Clone o repositório e acesse o diretório do agente:**
 
 ```bash
-cd cloud-finops-advisor
+git clone https://github.com/JvVasconcel0s/cloud-finops-advisor.git
+cd cloud-finops-advisor/cloud-finops-advisor
 ```
 
 2. **Configure as variáveis de ambiente:**
@@ -204,11 +205,17 @@ uv run adk web
 5. **Execute os testes (opcional):**
 
 ```bash
-uv run pytest tests/unit tests/integration
+# Testes unitários (isolados)
+uv run pytest tests/unit
+
+# Testes de integração / E2E
+uv run pytest tests/integration
 ```
+
+> `tests/unit` roda de forma isolada (sem `.env` nem chamadas externas). Já `tests/integration` exige o `.env` configurado com `GEMINI_API_KEY` ou credenciais GCP, pois realiza chamadas reais ao modelo Gemini (incluindo o servidor FastAPI/A2A em `test_server_e2e.py`).
 
 ---
 
 ## 📌 Sobre o Projeto
 
-Este projeto foi criado para fins de aprendizado, experimentação e apoio prático à tomada de decisões em arquitetura de nuvem e **FinOps na GCP**, utilizando **Google ADK**, **orquestração em grafo multi-agente**, **schemas tipados com Pydantic**, um **servidor MCP local** sem custos externos em nuvem e exposição como servidor **A2A via FastAPI**.
+Este projeto foi criado para fins de aprendizado, experimentação e apoio prático à tomada de decisões em arquitetura de nuvem e **FinOps na GCP**, utilizando **Google ADK**, **orquestração em grafo multi-agente**, **schemas tipados com Pydantic**, um **servidor MCP local** (sem chamadas externas à API de billing da GCP) e exposição como servidor **A2A via FastAPI**.
