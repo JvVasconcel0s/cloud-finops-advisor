@@ -7,12 +7,44 @@ Este é um projeto de **sistema multi-agente** desenvolvido com o **Agent Develo
 ## 📂 Estrutura de Pastas
 
 ```text
-cloud-finops-agent/
+cloud-finops-advisor/
 ├── cloud-finops-advisor/
 │   ├── app/
 │   │   ├── app_utils/
 │   │   │   ├── a2a.py
 │   │   │   └── services.py
+│   │   ├── nodes/
+│   │   │   ├── __init__.py
+│   │   │   ├── callbacks.py
+│   │   │   ├── consolidacao.py
+│   │   │   ├── revisao.py
+│   │   │   ├── roteamento.py
+│   │   │   └── saida.py
+│   │   ├── sub_agents/
+│   │   │   ├── __init__.py
+│   │   │   ├── _config.py
+│   │   │   ├── analista_seguranca/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── agent.py
+│   │   │   ├── arquiteto_gcp/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── agent.py
+│   │   │   ├── critico_finops_sre/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── agent.py
+│   │   │   ├── decisor_adr/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── agent.py
+│   │   │   ├── especialista_finops/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── agent.py
+│   │   │   ├── normalizador_requisitos/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── agent.py
+│   │   │   └── refinador_adr/
+│   │   │       ├── __init__.py
+│   │   │       └── agent.py
+│   │   ├── __init__.py
 │   │   ├── agent.py
 │   │   ├── fast_api_app.py
 │   │   ├── mcp_server.py
@@ -31,10 +63,11 @@ cloud-finops-agent/
 │   │       ├── finops_checks.py
 │   │       ├── response_quality.py
 │   │       └── run_local_eval.py
-│   ├── agents-cli-manifest.yaml
+│   ├── .env.example
+│   ├── .gcloudignore
 │   ├── Dockerfile
 │   ├── pyproject.toml
-│   └── .env.example
+│   └── uv.lock
 └── README.md
 ```
 
@@ -53,6 +86,8 @@ O sistema possui um **Agente Raiz (Root Agent / Workflow)** chamado `cloud_finop
   - `decisor_adr`
   - `critico_finops_sre` *(loop de revisão)*
   - `refinador_adr` *(loop de revisão)*
+
+No código, `app/agent.py` atua como ponto de entrada que monta o `Workflow`, enquanto cada sub-agente fica em `app/sub_agents/<agente>/` e os nós funcionais (callbacks, consolidação, revisão, roteamento e saída) ficam em `app/nodes/`.
 
 ---
 
@@ -101,6 +136,32 @@ O sistema possui um **Agente Raiz (Root Agent / Workflow)** chamado `cloud_finop
 
 ---
 
+## 🔌 API e Protocolo A2A
+
+A comunicação do projeto separa claramente a orquestração interna da exposição externa:
+
+- **Internamente (sem A2A):** os 7 agentes rodam no mesmo processo via grafo `Workflow` do ADK 2.x, consumindo as ferramentas FinOps pelo servidor MCP local (`app/mcp_server.py`).
+- **Externamente (servidor A2A):** a API FastAPI (`app/fast_api_app.py` + `app/app_utils/a2a.py`, com `a2a-sdk`) expõe o agente pelo protocolo **Agent2Agent (A2A)**, pronto para ser consumido por outros agentes e clientes compatíveis (incluindo registro no Gemini Enterprise / Agent Registry).
+
+### Endpoints A2A
+
+- **Agent Card:** `/a2a/app/.well-known/agent-card.json`
+- **JSON-RPC (com streaming):** `/a2a/app`
+
+Ambos os endpoints são cobertos pelos testes E2E em `tests/integration/test_server_e2e.py`.
+
+### Subindo o servidor FastAPI localmente
+
+A partir do diretório `cloud-finops-advisor/`:
+
+```bash
+uv run uvicorn app.fast_api_app:app --host 0.0.0.0 --port 8000
+```
+
+> No container (`Dockerfile`), o mesmo servidor sobe na porta `8080`.
+
+---
+
 ## ⚙️ Configuração Inicial
 
 ### Pré-requisitos
@@ -132,16 +193,12 @@ Edite o arquivo `.env` informando sua `GEMINI_API_KEY` (Google AI Studio) ou as 
 
 ```bash
 uv sync
-# ou (opcional, caso use agents-cli):
-agents-cli install
 ```
 
 4. **Execute o projeto:**
 
 ```bash
 uv run adk web
-# ou (opcional, caso use agents-cli):
-agents-cli playground
 ```
 
 5. **Execute os testes (opcional):**
@@ -154,4 +211,4 @@ uv run pytest tests/unit tests/integration
 
 ## 📌 Sobre o Projeto
 
-Este projeto foi criado para fins de aprendizado, experimentação e apoio prático à tomada de decisões em arquitetura de nuvem e **FinOps na GCP**, utilizando **Google ADK**, **orquestração em grafo multi-agente**, **schemas tipados com Pydantic** e um **servidor MCP local** sem custos externos em nuvem.
+Este projeto foi criado para fins de aprendizado, experimentação e apoio prático à tomada de decisões em arquitetura de nuvem e **FinOps na GCP**, utilizando **Google ADK**, **orquestração em grafo multi-agente**, **schemas tipados com Pydantic**, um **servidor MCP local** sem custos externos em nuvem e exposição como servidor **A2A via FastAPI**.
