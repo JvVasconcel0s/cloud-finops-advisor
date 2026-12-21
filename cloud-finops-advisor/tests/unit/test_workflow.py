@@ -11,26 +11,30 @@ from google.adk.tools.mcp_tool import McpToolset
 from google.adk.workflow import START, JoinNode, Workflow, node
 from google.genai import types
 
-from app.agent import (
-    MCP_SERVER_PATH,
+from app.agent import app as prod_app
+from app.agent import root_agent
+from app.nodes import (
     MENSAGEM_FORA_DE_ESCOPO,
-    _handle_finops_tool_error,
-    analista_seguranca,
-    app as prod_app,
-    arquiteto_gcp,
     controlador_critico,
     controlador_refino,
-    create_finops_mcp_toolset,
-    critico_finops_sre,
-    decisor_adr,
-    especialista_finops,
     exibir_adr_markdown,
+    handle_finops_tool_error,
     recusar_fora_de_escopo,
-    refinador_adr,
-    root_agent,
     roteador_escopo,
     salvar_analises_especialistas,
     salvar_rascunho_adr,
+)
+from app.sub_agents import (
+    analista_seguranca,
+    arquiteto_gcp,
+    critico_finops_sre,
+    decisor_adr,
+    especialista_finops,
+    refinador_adr,
+)
+from app.sub_agents.especialista_finops import (
+    MCP_SERVER_PATH,
+    create_finops_mcp_toolset,
 )
 from app.schemas import (
     MAX_ITERACOES_REVISAO,
@@ -378,7 +382,7 @@ async def test_workflow_fase2_limite_rigido_duas_voltas() -> None:
 @pytest.mark.asyncio
 async def test_handle_finops_tool_error_fallback() -> None:
     fake_ft_tool = SimpleNamespace(name="consultar_free_tier_gcp")
-    res_ft = await _handle_finops_tool_error(
+    res_ft = await handle_finops_tool_error(
         fake_ft_tool,  # type: ignore[arg-type]
         {},
         None,  # type: ignore[arg-type]
@@ -388,7 +392,7 @@ async def test_handle_finops_tool_error_fallback() -> None:
     assert "estimar_custo_cloud" in res_ft["message"]
 
     fake_other_tool = SimpleNamespace(name="estimar_custo_cloud")
-    res_other = await _handle_finops_tool_error(
+    res_other = await handle_finops_tool_error(
         fake_other_tool,  # type: ignore[arg-type]
         {},
         None,  # type: ignore[arg-type]
