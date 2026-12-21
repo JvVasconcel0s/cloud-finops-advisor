@@ -93,10 +93,14 @@ def evaluate(instance: dict[str, Any]) -> dict[str, Any]:
         "chamou_mcp_free_tier": len(ft_calls) >= 1,
         "todas_7_secoes_adr": all(s in lower for s in secoes_obrigatorias),
         "matriz_4_dimensoes": all(d in lower for d in dimensoes_matriz),
-        "disclaimer_direcional": (
-            "estimativa direcional" in lower
-            or "tabela oficial da gcp" in lower
-            or "calculadora oficial" in lower
+        "disclaimer_direcional": any(
+            marcador in lower
+            for marcador in (
+                "estimativa direcional",
+                "estimativas direcionais",
+                "tarifas de referência",
+                "ilustrativ",
+            )
         ),
     }
 

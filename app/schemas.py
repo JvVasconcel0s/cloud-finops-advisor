@@ -258,7 +258,12 @@ class AvaliacaoCritico(BaseModel):
 def garantir_disclaimer_adr(adr_markdown: str) -> str:
     """Garante deterministicamente a presença do aviso de estimativa direcional no ADR."""
     texto = adr_markdown.strip()
-    marcadores = ("estimativa direcional", "tabela oficial da gcp", "calculadora oficial")
+    marcadores = (
+        "estimativa direcional",
+        "estimativas direcionais",
+        "tarifas de referência",
+        "ilustrativ",
+    )
     if any(m in texto.lower() for m in marcadores):
         return texto
     return f"{texto}\n\n> **Nota FinOps:** {DISCLAIMER_DIRECIONAL}"

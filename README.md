@@ -24,25 +24,25 @@ cloud-finops-advisor/
 │   │   ├── _config.py
 │   │   ├── analista_seguranca/
 │   │   │   ├── __init__.py
-│   │   │   └── agent.py
+│   │   │   └── sub_agent.py
 │   │   ├── arquiteto_gcp/
 │   │   │   ├── __init__.py
-│   │   │   └── agent.py
+│   │   │   └── sub_agent.py
 │   │   ├── critico_finops_sre/
 │   │   │   ├── __init__.py
-│   │   │   └── agent.py
+│   │   │   └── sub_agent.py
 │   │   ├── decisor_adr/
 │   │   │   ├── __init__.py
-│   │   │   └── agent.py
+│   │   │   └── sub_agent.py
 │   │   ├── especialista_finops/
 │   │   │   ├── __init__.py
-│   │   │   └── agent.py
+│   │   │   └── sub_agent.py
 │   │   ├── normalizador_requisitos/
 │   │   │   ├── __init__.py
-│   │   │   └── agent.py
+│   │   │   └── sub_agent.py
 │   │   └── refinador_adr/
 │   │       ├── __init__.py
-│   │       └── agent.py
+│   │       └── sub_agent.py
 │   ├── __init__.py
 │   ├── agent.py
 │   ├── fast_api_app.py
@@ -187,7 +187,7 @@ cd cloud-finops-advisor
 cp .env.example .env
 ```
 
-Edite o arquivo `.env` informando sua `GEMINI_API_KEY` (Google AI Studio) ou as credenciais do seu projeto GCP (`GOOGLE_CLOUD_PROJECT` e `GOOGLE_CLOUD_LOCATION`). Opcionalmente, defina `MODEL_NAME` (padrão: `gemini-3.5-flash-lite`).
+Edite o arquivo `.env` informando sua `GEMINI_API_KEY` (Google AI Studio) ou as credenciais do seu projeto GCP (`GOOGLE_CLOUD_PROJECT` e `GOOGLE_CLOUD_LOCATION`). Ao usar `GEMINI_API_KEY`, comente a linha `GOOGLE_GENAI_USE_ENTERPRISE=true` (e as demais variáveis GCP) no `.env`. Opcionalmente, defina `MODEL_NAME` (padrão: `gemini-3.5-flash-lite`).
 
 3. **Instale as dependências:**
 

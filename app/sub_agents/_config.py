@@ -3,8 +3,11 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from google.adk.models import Gemini
 from google.genai import types
+
+load_dotenv()
 
 MODEL = os.getenv("MODEL_NAME", "gemini-3.5-flash-lite")
 MCP_SERVER_PATH = (Path(__file__).resolve().parent.parent / "mcp_server.py").resolve()

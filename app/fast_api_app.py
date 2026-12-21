@@ -26,9 +26,11 @@ from app.app_utils import services
 from app.app_utils.a2a import attach_a2a_routes
 
 load_dotenv()
-allow_origins = (
-    os.getenv("ALLOW_ORIGINS", "").split(",") if os.getenv("ALLOW_ORIGINS") else None
-)
+allow_origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOW_ORIGINS", "").split(",")
+    if origin.strip()
+] or None
 otel_to_cloud = bool(os.getenv("GOOGLE_CLOUD_PROJECT"))
 # Cloud Run marks about one request every 10 s per instance as sampled
 # (https://cloud.google.com/run/docs/trace), and a load balancer or caller can do
@@ -52,14 +54,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     )
     app.state.runner = runner
     app.state.agent_app_name = adk_app.name
-    await attach_a2a_routes(
-        app,
-        agent=root_agent,
-        runner=runner,
-        task_store=InMemoryTaskStore(),
-        rpc_path=f"/a2a/{adk_app.name}",
-    )
-    yield
+    try:
+        await attach_a2a_routes(
+            app,
+            agent=root_agent,
+            runner=runner,
+            task_store=InMemoryTaskStore(),
+            rpc_path=f"/a2a/{adk_app.name}",
+        )
+        yield
+    finally:
+        await runner.close()
 
 
 app: FastAPI = get_fast_api_app(

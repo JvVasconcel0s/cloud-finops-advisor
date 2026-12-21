@@ -105,6 +105,14 @@ def test_garantir_disclaimer_adr() -> None:
     com_disclaimer = garantir_disclaimer_adr(sem_disclaimer)
     assert DISCLAIMER_DIRECIONAL in com_disclaimer
 
+    apenas_calculadora = (
+        "# ADR: API SaaS\n\n"
+        "## 7. Próximos Passos\n"
+        "1. Validar na Calculadora Oficial da GCP."
+    )
+    com_nota_reforcada = garantir_disclaimer_adr(apenas_calculadora)
+    assert DISCLAIMER_DIRECIONAL in com_nota_reforcada
+
     ja_com_disclaimer = f"# ADR: API SaaS\n\n{DISCLAIMER_DIRECIONAL}"
     assert garantir_disclaimer_adr(ja_com_disclaimer) == ja_com_disclaimer
 
