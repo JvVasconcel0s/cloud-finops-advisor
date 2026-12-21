@@ -8,67 +8,66 @@ Este é um projeto de **sistema multi-agente** desenvolvido com o **Agent Develo
 
 ```text
 cloud-finops-advisor/
-├── cloud-finops-advisor/
-│   ├── app/
-│   │   ├── app_utils/
-│   │   │   ├── a2a.py
-│   │   │   └── services.py
-│   │   ├── nodes/
-│   │   │   ├── __init__.py
-│   │   │   ├── callbacks.py
-│   │   │   ├── consolidacao.py
-│   │   │   ├── revisao.py
-│   │   │   ├── roteamento.py
-│   │   │   └── saida.py
-│   │   ├── sub_agents/
-│   │   │   ├── __init__.py
-│   │   │   ├── _config.py
-│   │   │   ├── analista_seguranca/
-│   │   │   │   ├── __init__.py
-│   │   │   │   └── agent.py
-│   │   │   ├── arquiteto_gcp/
-│   │   │   │   ├── __init__.py
-│   │   │   │   └── agent.py
-│   │   │   ├── critico_finops_sre/
-│   │   │   │   ├── __init__.py
-│   │   │   │   └── agent.py
-│   │   │   ├── decisor_adr/
-│   │   │   │   ├── __init__.py
-│   │   │   │   └── agent.py
-│   │   │   ├── especialista_finops/
-│   │   │   │   ├── __init__.py
-│   │   │   │   └── agent.py
-│   │   │   ├── normalizador_requisitos/
-│   │   │   │   ├── __init__.py
-│   │   │   │   └── agent.py
-│   │   │   └── refinador_adr/
-│   │   │       ├── __init__.py
-│   │   │       └── agent.py
+├── app/
+│   ├── app_utils/
+│   │   ├── a2a.py
+│   │   └── services.py
+│   ├── nodes/
 │   │   ├── __init__.py
-│   │   ├── agent.py
-│   │   ├── fast_api_app.py
-│   │   ├── mcp_server.py
-│   │   ├── schemas.py
-│   │   └── tools.py
-│   ├── tests/
-│   │   ├── unit/
-│   │   │   ├── test_tools.py
-│   │   │   └── test_workflow.py
-│   │   ├── integration/
-│   │   │   ├── test_agent.py
-│   │   │   └── test_server_e2e.py
-│   │   └── eval/
-│   │       ├── datasets/
-│   │       ├── eval_config.yaml
-│   │       ├── finops_checks.py
-│   │       ├── response_quality.py
-│   │       └── run_local_eval.py
-│   ├── .env.example
-│   ├── .gcloudignore
-│   ├── Dockerfile
-│   ├── pyproject.toml
-│   └── uv.lock
+│   │   ├── callbacks.py
+│   │   ├── consolidacao.py
+│   │   ├── revisao.py
+│   │   ├── roteamento.py
+│   │   └── saida.py
+│   ├── sub_agents/
+│   │   ├── __init__.py
+│   │   ├── _config.py
+│   │   ├── analista_seguranca/
+│   │   │   ├── __init__.py
+│   │   │   └── agent.py
+│   │   ├── arquiteto_gcp/
+│   │   │   ├── __init__.py
+│   │   │   └── agent.py
+│   │   ├── critico_finops_sre/
+│   │   │   ├── __init__.py
+│   │   │   └── agent.py
+│   │   ├── decisor_adr/
+│   │   │   ├── __init__.py
+│   │   │   └── agent.py
+│   │   ├── especialista_finops/
+│   │   │   ├── __init__.py
+│   │   │   └── agent.py
+│   │   ├── normalizador_requisitos/
+│   │   │   ├── __init__.py
+│   │   │   └── agent.py
+│   │   └── refinador_adr/
+│   │       ├── __init__.py
+│   │       └── agent.py
+│   ├── __init__.py
+│   ├── agent.py
+│   ├── fast_api_app.py
+│   ├── mcp_server.py
+│   ├── schemas.py
+│   └── tools.py
+├── tests/
+│   ├── unit/
+│   │   ├── test_tools.py
+│   │   └── test_workflow.py
+│   ├── integration/
+│   │   ├── test_agent.py
+│   │   └── test_server_e2e.py
+│   └── eval/
+│       ├── datasets/
+│       ├── eval_config.yaml
+│       ├── finops_checks.py
+│       ├── response_quality.py
+│       └── run_local_eval.py
+├── .env.example
+├── .gcloudignore
 ├── .gitignore
+├── Dockerfile
+├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
 
@@ -153,7 +152,7 @@ Ambos os endpoints são cobertos pelos testes E2E em `tests/integration/test_ser
 
 ### Subindo o servidor FastAPI localmente
 
-A partir do diretório `cloud-finops-advisor/`:
+A partir da raiz do repositório (`cloud-finops-advisor/`):
 
 ```bash
 uv run uvicorn app.fast_api_app:app --host 0.0.0.0 --port 8000
@@ -179,7 +178,7 @@ uv run uvicorn app.fast_api_app:app --host 0.0.0.0 --port 8000
 
 ```bash
 git clone https://github.com/JvVasconcel0s/cloud-finops-advisor.git
-cd cloud-finops-advisor/cloud-finops-advisor
+cd cloud-finops-advisor
 ```
 
 2. **Configure as variáveis de ambiente:**

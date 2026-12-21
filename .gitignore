@@ -101,9 +101,5 @@ tools/a2a-inspector/
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
+.vscode/
 .history/*
